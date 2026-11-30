@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block heading %}{{ title }}{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <form method="post" novalidate {% if multipart %}enctype="multipart/form-data"{% endif %}>{% csrf_token %}
+    {{ form.as_p }}
+    {% if slots %}<p class="notice" id="slotInfo">Choose a doctor and date to see the booked times.</p>{% endif %}
+    <button class="btn btn-navy" type="submit">Save</button>
+    <a class="btn btn-outline" href="javascript:history.back()">Cancel</a>
+  </form>
+</section>
+{% endblock %}

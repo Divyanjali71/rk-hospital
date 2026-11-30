@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block heading %}Prescription #{{ presc.pk }}{% endblock %}
+{% block content %}
+<section class="card narrow printable">
+  <p><strong>Patient:</strong> {{ presc.appointment.patient }}<br>
+     <strong>Doctor:</strong> Dr. {{ presc.appointment.doctor.user.display_name }} ({{ presc.appointment.doctor.specialization }})<br>
+     <strong>Date:</strong> {{ presc.created_at|date:"d M Y" }}</p>
+  <p><strong>Diagnosis:</strong> {{ presc.diagnosis }}</p>
+  {% if presc.notes %}<p><strong>Notes:</strong> {{ presc.notes }}</p>{% endif %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>Medicine</th><th>Dosage</th><th>Days</th></tr></thead>
+    <tbody>{% for i in items %}<tr><td>{{ i.medicine }}</td><td>{{ i.dosage }}</td><td>{{ i.duration_days }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p>
+    {% if user.role == 'admin' or user.role == 'doctor' %}<a class="btn btn-outline" href="{% url 'prescription_edit' presc.appointment_id %}">Edit</a>{% endif %}
+    <a class="btn btn-outline" href="{% url 'prescription_list' %}">Back</a>
+    <button class="btn btn-navy" type="button" onclick="window.print()">Print</button>
+  </p>
+</section>
+{% endblock %}

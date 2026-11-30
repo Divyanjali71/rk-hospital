@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
+{% block content %}
+{% if can_add %}<p><a class="btn btn-navy" href="{% url prefix|add:'_add' %}">+ Add {{ singular }}</a></p>{% endif %}
+<section class="card">
+  {% if searchable %}
+  <form method="get" class="searchbar">
+    <input type="search" name="q" value="{{ q }}" placeholder="Search {{ title|lower }}..." id="table-filter" data-target="#data-table">
+  </form>
+  {% endif %}
+  <div class="table-wrap"><table id="data-table">
+    <thead><tr>{% for h in headers %}<th>{{ h }}</th>{% endfor %}{% if can_edit or can_delete %}<th>Actions</th>{% endif %}</tr></thead>
+    <tbody>
+    {% for row in rows %}
+      <tr>{% for c in row.cells %}<td>{{ c }}</td>{% endfor %}
+        {% if can_edit or can_delete %}<td>
+          {% if can_edit %}<a href="{% url prefix|add:'_edit' row.pk %}">Edit</a>{% endif %}
+          {% if can_delete %}{% if can_edit %} | {% endif %}<a href="{% url prefix|add:'_delete' row.pk %}">Delete</a>{% endif %}
+        </td>{% endif %}</tr>
+    {% empty %}<tr><td colspan="{{ headers|length|add:1 }}">No records found.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</section>
+{% endblock %}

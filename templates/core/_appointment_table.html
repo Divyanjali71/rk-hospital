@@ -1,0 +1,21 @@
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for a in appointments %}
+    <tr><td>{{ a.patient }}</td><td>Dr. {{ a.doctor.user.display_name }}</td><td>{{ a.date }}</td><td>{{ a.time|time:"h:i A" }}</td>
+      <td>{{ a.reason }}</td><td><span class="pill {{ a.status|lower }}" data-status-cell>{{ a.status }}</span></td>
+      <td class="actions">
+        {% if user.role == 'admin' or user.role == 'nurse' or user.role == 'compounder' or user.role == 'doctor' %}
+          <button type="button" class="btn btn-small btn-ok js-status" data-url="{% url 'appointment_status' a.pk %}" data-status="Completed">Complete</button>
+          <button type="button" class="btn btn-small btn-warn js-status" data-url="{% url 'appointment_status' a.pk %}" data-status="Cancelled">Cancel</button>
+        {% endif %}
+        {% if user.role == 'admin' or user.role == 'doctor' %}<a class="btn btn-small btn-outline" href="{% url 'prescription_edit' a.pk %}">Prescribe</a>{% endif %}
+        {% if user.role == 'admin' or user.role == 'compounder' %}<a class="btn btn-small btn-outline" href="{% url 'bill_add' %}?appointment={{ a.pk }}">Bill</a>{% endif %}
+        <a href="{% url 'appointment_update' a.pk %}">Edit</a>
+        {% if user.role != 'doctor' %} | <a href="{% url 'appointment_delete' a.pk %}">Delete</a>{% endif %}
+      </td></tr>
+  {% empty %}<tr><td colspan="7">No appointments yet.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>

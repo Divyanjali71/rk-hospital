@@ -1,0 +1,78 @@
+:root{--pink:#fde4ee;--pink-d:#f8bfd6;--navy:#0b2150;--navy-l:#1d3a7a;--bg:#fff8fb;--ok:#177245;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:#1c2540;line-height:1.5}
+a{color:var(--navy-l)}
+.layout{display:flex;min-height:100vh}
+/* left sidebar: baby pink + navy blue */
+.sidebar{width:260px;flex-shrink:0;background:var(--pink);border-right:4px solid var(--navy);padding:18px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-size:1.5rem;font-weight:800;margin-bottom:18px}
+.brand small{display:block;font-size:.7rem;font-weight:600}
+.sidebar nav a{display:block;padding:10px 12px;margin-bottom:4px;border-radius:8px;text-decoration:none;color:var(--navy);font-weight:600;transition:.2s}
+.sidebar nav a:hover,.sidebar nav a.active{background:var(--navy);color:#fff;transform:translateX(4px)}
+.auth-box{margin-top:18px;padding-top:14px;border-top:2px dashed var(--pink-d);display:grid;gap:8px}
+.role-badge{background:var(--navy);color:#fff;border-radius:20px;padding:2px 10px;font-size:.75rem}
+.content{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;padding:14px 24px}
+.topbar h1{margin:0;font-size:1.3rem}.topbar p{margin:0;font-size:.8rem;color:var(--pink-d)}
+main{flex:1;padding:22px 24px}
+footer{background:var(--navy);color:var(--pink);text-align:center;padding:16px;font-size:.9rem}
+footer p{margin:2px 0}footer a{color:var(--pink-d)}
+/* components */
+.card{background:#fff;border:1px solid var(--pink-d);border-radius:12px;padding:16px;margin-bottom:18px;box-shadow:0 2px 6px rgba(11,33,80,.08)}
+.narrow{max-width:560px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:18px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;margin-bottom:22px}
+figure{margin:0}figure img{width:100%;height:220px;object-fit:cover;border-radius:12px;display:block}
+figcaption{font-size:.9rem;padding:6px 2px;color:#455}
+.card img{height:160px}
+h2{color:var(--navy)}h3{margin:.2rem 0;color:var(--navy-l)}
+.btn{display:inline-block;padding:9px 16px;border-radius:8px;border:2px solid var(--navy);font-weight:700;cursor:pointer;text-decoration:none;text-align:center;font-size:.9rem;transition:.2s}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy-l)}
+.btn-outline{background:transparent;color:var(--navy)}.btn-outline:hover{background:var(--pink-d)}
+.btn-danger{background:var(--bad);border-color:var(--bad);color:#fff}
+form p{margin:0 0 12px}label{display:block;font-weight:600;margin-bottom:3px}
+input,select,textarea{width:100%;padding:9px;border:1px solid #b9c2d8;border-radius:8px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--navy-l)}
+input[type=checkbox]{width:auto}
+.helptext{display:block;font-size:.78rem;color:#667}
+.errorlist{list-style:none;padding:0;margin:0 0 4px;color:var(--bad);font-size:.85rem}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{background:var(--navy);color:#fff;text-align:left}
+th,td{padding:9px 10px;border-bottom:1px solid var(--pink-d)}
+tbody tr:nth-child(even){background:var(--bg)}tbody tr:hover{background:var(--pink)}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.muted{color:#778;font-size:.85rem}
+.stars{color:#c77d00;font-weight:700}
+.pill{padding:2px 10px;border-radius:20px;font-size:.78rem;font-weight:700;background:var(--pink-d);color:var(--navy)}
+.pill.confirmed,.pill.available,.pill.completed{background:#d4f3e1;color:var(--ok)}
+.pill.cancelled,.pill.maintenance{background:#fbd9d6;color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:18px}
+.stat{background:var(--navy);color:#fff;border-radius:12px;padding:16px;text-align:center}
+.stat span{display:block;font-size:2rem;font-weight:800;color:var(--pink)}
+.messages{list-style:none;padding:0}.msg{padding:10px 14px;border-radius:8px;margin-bottom:8px;background:var(--pink);border-left:5px solid var(--navy)}
+.msg.error{border-color:var(--bad)}.msg.success{border-color:var(--ok)}
+.notice{background:var(--pink);border-left:5px solid var(--navy);padding:10px;border-radius:8px;margin-bottom:12px}
+@media(max-width:860px){.layout{flex-direction:column}.sidebar{width:100%;height:auto;position:static;border-right:0;border-bottom:4px solid var(--navy)}
+.sidebar nav{display:flex;flex-wrap:wrap;gap:4px}.hero,.two-col{grid-template-columns:1fr}}
+/* ---- added for the merged project ---- */
+.actions{white-space:nowrap}
+.btn-small{padding:4px 10px;font-size:.78rem;margin:1px}
+.btn-ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn-warn{background:#c77d00;border-color:#c77d00;color:#fff}
+.pill.pending{background:#fff1cc;color:#8a5a00}
+.item-row{display:grid;grid-template-columns:2fr 2fr 1fr auto;gap:10px;align-items:end;margin-bottom:10px;padding:8px;border:1px dashed var(--pink-d);border-radius:8px}
+.searchbar{margin-bottom:10px}
+#patient-search{margin-bottom:6px}
+@media(max-width:860px){.item-row{grid-template-columns:1fr}}
+@media print{.sidebar,.topbar,footer,.btn{display:none!important}.layout{display:block}}
+
+/* profile image + external API cards */
+.avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--navy);flex-shrink:0}
+.card img.avatar{height:48px}
+.avatar-initials{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;font-weight:800}
+.avatar-lg,.card img.avatar-lg{width:120px;height:120px;font-size:2.2rem}
+.user-chip{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);line-height:1.3}
+.profile-head{display:flex;align-items:center;gap:18px;margin-bottom:12px}
+.api-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.api-note{font-size:.85rem;opacity:.8}

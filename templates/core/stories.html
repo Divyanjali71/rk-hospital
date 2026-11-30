@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block heading %}Successful Operations &amp; Stories{% endblock %}
+{% block content %}
+{% if user.role == 'admin' %}<p><a class="btn btn-navy" href="{% url 'story_create' %}">+ Add story</a></p>{% endif %}
+<div class="grid3">
+{% for s in stories %}
+  <article class="card"><h3>{{ s.title }}</h3><p><strong>{{ s.surgery }}</strong>{% if s.doctor %} by Dr. {{ s.doctor.user.display_name }}{% endif %}</p>
+    <p>{{ s.story }}</p><p class="muted">&mdash; {{ s.patient_name }}</p>
+    {% if user.role == 'admin' %}<p><a href="{% url 'story_update' s.pk %}">Edit</a> | <a href="{% url 'story_delete' s.pk %}">Delete</a></p>{% endif %}</article>
+{% empty %}<p>No stories yet.</p>{% endfor %}
+</div>
+{% endblock %}

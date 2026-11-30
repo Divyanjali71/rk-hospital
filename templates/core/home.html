@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block heading %}Welcome to {{ HOSPITAL.name }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <figure>
+    <img src="{% static 'img/hospital.jpg' %}" alt="RK Hospital building">
+    <figcaption>{{ HOSPITAL.name }}, {{ HOSPITAL.address }}</figcaption>
+  </figure>
+  <article>
+    <h2>Caring for Visakhapatnam</h2>
+    <p>24x7 emergency care, specialist doctors, modern wards, pharmacy and ambulance service under one roof.
+       Register online, book appointments, upload your health reports and Arogya Sri documents securely.</p>
+    <a class="btn btn-navy" href="{% url 'patient_register' %}">Register as Patient</a>
+    <a class="btn btn-outline" href="{% url 'appointment_create' %}">Book Appointment</a>
+  </article>
+</section>
+
+<section class="grid3">
+  <figure class="card"><img src="{% static 'img/ambulance.jpg' %}" alt="Hospital ambulance">
+    <figcaption><strong>Ambulance:</strong> {{ ambulances_free }} available now. <a href="{% url 'ambulance_list' %}">View all</a></figcaption></figure>
+  <figure class="card"><img src="{% static 'img/ward.jpg' %}" alt="Patient ward"><figcaption>Comfortable private and general wards</figcaption></figure>
+  <figure class="card"><img src="{% static 'img/waiting.jpg' %}" alt="Patient waiting lounge"><figcaption>Patient amenities: lounge, pharmacy, canteen</figcaption></figure>
+</section>
+
+<section>
+  <h2>Doctors &amp; availability</h2>
+  <div class="grid3">
+    {% for d in doctors %}
+    <article class="card"><h3>Dr. {{ d.user.display_name }}</h3><p>{{ d.specialization }}</p>
+      <p class="{% if d.is_available %}ok{% else %}bad{% endif %}">{{ d.availability_text }}</p></article>
+    {% empty %}<p>No doctors registered yet.</p>{% endfor %}
+  </div>
+</section>
+
+{% if departments %}
+<section>
+  <h2>Departments</h2>
+  <div class="grid3">
+    {% for dep in departments %}
+    <article class="card"><h3>{{ dep.name }}</h3><p>{{ dep.description }}</p><p class="muted">Floor {{ dep.floor }} &bull; {{ dep.doctor_count }} doctor(s)</p></article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section>
+  <h2>Successful operations &amp; stories</h2>
+  <div class="grid3">
+    {% for s in stories %}
+    <article class="card"><h3>{{ s.title }}</h3><p><strong>{{ s.surgery }}</strong></p><p>{{ s.story|truncatewords:25 }}</p>
+      <p class="muted">&mdash; {{ s.patient_name }}</p></article>
+    {% empty %}<p>Stories coming soon.</p>{% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>Patient ratings {% if avg_rating %}<span class="stars">{{ avg_rating }} / 5</span>{% endif %}</h2>
+  <div class="grid3">
+    {% for f in feedbacks %}
+    <article class="card"><p class="stars">{{ f.rating }} / 5</p><p>{{ f.message|truncatewords:25 }}</p>
+      <p class="muted">&mdash; {{ f.patient.display_name }}</p></article>
+    {% empty %}<p>No feedback yet.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

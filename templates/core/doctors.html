@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block heading %}Doctors &amp; Availability{% endblock %}
+{% block content %}
+<section class="card">
+<div class="table-wrap"><table>
+  <thead><tr><th>Doctor</th><th>Speciality</th><th>Department</th><th>Qualification</th><th>Fee (Rs.)</th><th>Availability</th>{% if user.role == 'admin' or user.role == 'doctor' %}<th>Actions</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for d in doctors %}
+    <tr><td>Dr. {{ d.user.display_name }}</td><td>{{ d.specialization }}</td><td>{{ d.department|default:"-" }}</td><td>{{ d.qualification }}</td><td>{{ d.consultation_fee }}</td>
+      <td class="{% if d.is_available %}ok{% else %}bad{% endif %}">{{ d.availability_text }}</td>
+      {% if user.role == 'admin' or user.role == 'doctor' %}<td>
+        {% if user.role == 'admin' or d.user == user %}<a href="{% url 'doctor_update' d.pk %}">Edit</a>{% endif %}
+        {% if user.role == 'admin' %} | <a href="{% url 'doctor_delete' d.pk %}">Delete</a>{% endif %}</td>{% endif %}</tr>
+  {% empty %}<tr><td colspan="7">No doctors yet.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+</section>
+{% endblock %}

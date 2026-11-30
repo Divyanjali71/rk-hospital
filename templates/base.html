@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}{{ HOSPITAL.name }}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="{% url 'home' %}">
+      <img src="{% static 'img/logo.svg' %}" alt="RK logo" width="44" height="44">
+      <span>RK<small>Hospital</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      <a href="{% url 'patient_register' %}">Patient Registration</a>
+      <a href="{% url 'appointment_list' %}">Online Appointments</a>
+      <a href="{% url 'doctor_list' %}">Doctors &amp; Availability</a>
+      <a href="{% url 'ambulance_list' %}">Ambulance</a>
+      <a href="{% url 'story_list' %}">Success Stories</a>
+      <a href="{% url 'feedback_list' %}">Ratings &amp; Feedback</a>
+      {% if user.is_authenticated %}
+        {% if user.role != 'patient' %}<a href="{% url 'patient_list' %}">Patients</a>{% endif %}
+        <a href="{% url 'department_list' %}">Departments</a>
+        {% if user.role != 'patient' %}<a href="{% url 'medicine_list' %}">Medicines</a>{% endif %}
+        <a href="{% url 'prescription_list' %}">Prescriptions</a>
+        {% if user.role == 'admin' or user.role == 'compounder' or user.role == 'patient' %}<a href="{% url 'bill_list' %}">Billing</a>{% endif %}
+        <a href="{% url 'file_list' %}">Reports &amp; Files</a>
+        <a href="{% url 'health_updates' %}">Health Updates (API)</a>
+        <a href="{% url 'profile' %}">My Profile</a>
+        {% if user.role == 'admin' %}<a href="{% url 'staff_list' %}">Nurses &amp; Compounders</a>
+        <a href="{% url 'admin:index' %}">Admin Panel</a>{% endif %}
+      {% endif %}
+    </nav>
+    <div class="auth-box">
+      {% if user.is_authenticated %}
+        <a class="user-chip" href="{% url 'profile' %}">
+          {% if user.profile_image %}<img class="avatar" src="{{ user.profile_image.url }}" alt="Profile photo of {{ user.display_name }}">
+          {% else %}<span class="avatar avatar-initials">{{ user.initials }}</span>{% endif %}
+          <span>Hello, <strong>{{ user.display_name }}</strong><br><span class="role-badge">{{ user.get_role_display }}</span></span>
+        </a>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-navy" type="submit">Logout</button></form>
+      {% else %}
+        <a class="btn btn-navy" href="{% url 'login' %}">Patient / Staff Login</a>
+        <a class="btn btn-outline" href="{% url 'doctor_login' %}">Doctor Login</a>
+        <a class="btn btn-outline" href="{% url 'signup' %}">Sign Up (Patient, Nurse, Doctor, Compounder)</a>
+      {% endif %}
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <h1>{% block heading %}{{ HOSPITAL.name }}{% endblock %}</h1>
+      <p>Session: {{ page_views }} page(s) viewed</p>
+    </header>
+    <main>
+      {% if messages %}<ul class="messages">{% for m in messages %}<li class="msg {{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer>
+      <p><strong>Main Project 2026</strong> &mdash; {{ HOSPITAL.name }}</p>
+      <p>{{ HOSPITAL.address }} &bull; <a href="mailto:{{ HOSPITAL.email }}">{{ HOSPITAL.email }}</a> &bull; {{ HOSPITAL.phone }}</p>
+    </footer>
+  </div>
+</div>
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

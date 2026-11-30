@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block heading %}Reports, Cards &amp; Finance Files{% endblock %}
+{% block content %}
+<p><a class="btn btn-navy" href="{% url 'file_upload' %}">+ Upload file</a></p>
+<section class="card"><div class="table-wrap"><table>
+  <thead><tr><th>Title</th><th>Category</th><th>Patient</th><th>Uploaded</th><th>Actions</th></tr></thead>
+  <tbody>{% for f in files %}
+    <tr><td>{{ f.title }}</td><td>{{ f.get_category_display }}</td><td>{{ f.patient|default:"Hospital" }}</td>
+      <td>{{ f.uploaded_at|date:"d M Y" }}</td>
+      <td><a href="{% url 'file_download' f.pk %}">Download</a>
+        {% if user.role == 'admin' or user.role == 'compounder' or user.role == 'patient' %} | <a href="{% url 'file_delete' f.pk %}">Delete</a>{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="5">No files uploaded.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block heading %}Dashboard &mdash; {{ user.get_role_display }}{% endblock %}
+{% block content %}
+<section class="stats">
+  <article class="stat"><span>{{ total_appointments }}</span>Appointments</article>
+  <article class="stat"><span>{{ pending }}</span>Pending</article>
+  <article class="stat"><span>{{ today_count }}</span>Today</article>
+  {% if patients is not None %}
+  <article class="stat"><span>{{ patients }}</span>Patients</article>
+  <article class="stat"><span>{{ doctors }}</span>Doctors</article>
+  <article class="stat"><span>{{ ambulances_free }}</span>Ambulances free</article>
+  {% endif %}
+  {% if pending_amount is not None %}
+  <article class="stat"><span>&#8377;{{ collected_amount }}</span>Collected</article>
+  <article class="stat"><span>&#8377;{{ pending_amount }}</span>Pending bills</article>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Quick actions</h2>
+  {% if user.role == 'patient' %}
+    <a class="btn btn-navy" href="{% url 'patient_register' %}">Patient registration</a>
+    <a class="btn btn-navy" href="{% url 'appointment_create' %}">Book appointment</a>
+    <a class="btn btn-navy" href="{% url 'file_upload' %}">Upload report / card</a>
+    <a class="btn btn-outline" href="{% url 'feedback_create' %}">Give feedback</a>
+  {% elif user.role == 'doctor' %}
+    <a class="btn btn-navy" href="{% url 'appointment_list' %}">My appointments</a>
+    <a class="btn btn-navy" href="{% url 'doctor_list' %}">Update my availability</a>
+    <a class="btn btn-navy" href="{% url 'prescription_list' %}">My prescriptions</a>
+    <a class="btn btn-outline" href="{% url 'file_list' %}">Patient reports</a>
+  {% elif user.role == 'admin' %}
+    <a class="btn btn-navy" href="{% url 'ambulance_create' %}">Add ambulance</a>
+    <a class="btn btn-navy" href="{% url 'story_create' %}">Add success story</a>
+    <a class="btn btn-navy" href="{% url 'file_upload' %}">Upload finance file</a>
+    <a class="btn btn-navy" href="{% url 'department_add' %}">Add department</a>
+    <a class="btn btn-navy" href="{% url 'medicine_add' %}">Add medicine</a>
+    <a class="btn btn-navy" href="{% url 'bill_list' %}">Billing</a>
+    <a class="btn btn-outline" href="{% url 'staff_list' %}">Nurses &amp; compounders</a>
+  {% else %}
+    <a class="btn btn-navy" href="{% url 'appointment_create' %}">Book for patient</a>
+    <a class="btn btn-navy" href="{% url 'file_upload' %}">Upload file</a>
+    <a class="btn btn-outline" href="{% url 'ambulance_list' %}">Ambulances</a>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Recent appointments</h2>
+  {% include 'core/_appointment_table.html' with appointments=appointments %}
+</section>
+
+{% if dept_stats %}
+<section class="card">
+  <h2>Appointments per department</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Department</th><th>Appointments</th></tr></thead>
+    <tbody>{% for d in dept_stats %}<tr><td>{{ d.name }}</td><td>{{ d.n }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endif %}
+
+<section class="card">
+  <h2>This session</h2>
+  <p>Pages viewed: {{ page_views }}. Recent pages: {% for p in recent_pages %}<code>{{ p }}</code> {% endfor %}</p>
+</section>
+{% endblock %}

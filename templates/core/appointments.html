@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block heading %}Online Appointments{% endblock %}
+{% block content %}
+{% if user.role != 'doctor' %}<p><a class="btn btn-navy" href="{% url 'appointment_create' %}">+ Book appointment</a></p>{% endif %}
+<section class="card">
+  <input type="search" id="table-filter" placeholder="Search appointments..." data-target="#appt-table">
+  <div id="appt-table">{% include 'core/_appointment_table.html' %}</div>
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block heading %}Write Prescription{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <p class="muted">{{ appt.patient }} with Dr. {{ appt.doctor.user.display_name }} &middot; {{ appt.date_display }}, {{ appt.time_display }}</p>
+  <form method="post" novalidate>{% csrf_token %}
+    {{ form.as_p }}
+    <h2>Medicines</h2>
+    {{ formset.management_form }}
+    {% if formset.non_form_errors %}<ul class="errorlist">{% for e in formset.non_form_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    {% for f in formset %}
+      <div class="item-row">{{ f.id }}
+        <div>{{ f.medicine.label_tag }} {{ f.medicine }}{{ f.medicine.errors }}</div>
+        <div>{{ f.dosage.label_tag }} {{ f.dosage }}{{ f.dosage.errors }}</div>
+        <div>{{ f.duration_days.label_tag }} {{ f.duration_days }}{{ f.duration_days.errors }}</div>
+        {% if f.instance.pk %}<div>{{ f.DELETE }} Remove</div>{% endif %}
+      </div>
+    {% endfor %}
+    <button class="btn btn-navy" type="submit">Save prescription</button>
+    <a class="btn btn-outline" href="{% url 'appointment_list' %}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

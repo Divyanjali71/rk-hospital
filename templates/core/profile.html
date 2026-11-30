@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block heading %}My Profile{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <div class="profile-head">
+    {% if user.profile_image %}<img class="avatar avatar-lg" src="{{ user.profile_image.url }}" alt="Profile photo of {{ user.display_name }}">
+    {% else %}<span class="avatar avatar-lg avatar-initials">{{ user.initials }}</span>{% endif %}
+    <div><h2>{{ user.display_name }}</h2><span class="role-badge">{{ user.get_role_display }}</span><br><small>@{{ user.username }}</small></div>
+  </div>
+  <form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+    {{ form.as_p }}
+    <p class="api-note">JPG, PNG or WEBP, up to 2 MB. Uploading a new photo replaces the old one.</p>
+    <button class="btn btn-navy" type="submit">Save profile</button>
+  </form>
+</section>
+{% endblock %}

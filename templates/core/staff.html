@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block heading %}Nurses &amp; Compounders{% endblock %}
+{% block content %}
+<section class="card"><div class="table-wrap"><table>
+  <thead><tr><th>Name</th><th>Role</th><th>Shift</th><th>Qualification</th><th>Phone</th><th>Actions</th></tr></thead>
+  <tbody>{% for s in staff %}
+    <tr><td>{{ s.user.display_name }}</td><td>{{ s.user.get_role_display }}</td><td>{{ s.shift }}</td><td>{{ s.qualification }}</td>
+      <td>{{ s.user.phone }}</td><td><a href="{% url 'staff_delete' s.pk %}">Remove</a></td></tr>
+  {% empty %}<tr><td colspan="6">No staff signed up yet.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

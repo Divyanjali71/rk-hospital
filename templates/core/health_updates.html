@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block heading %}Health Updates (live from external APIs){% endblock %}
+{% block content %}
+<div class="api-grid">
+  <section class="card">
+    <h2>Weather in {{ weather.city|default:"Visakhapatnam" }}</h2>
+    {% if weather.ok %}
+      <div class="stats">
+        <div class="stat"><span>{{ weather.temperature }}&deg;C</span>Temperature</div>
+        <div class="stat"><span>{{ weather.humidity }}%</span>Humidity</div>
+        <div class="stat"><span>{{ weather.wind }}</span>Wind km/h</div>
+      </div>
+      <p><strong>{{ weather.condition }}</strong> &mdash; reading time {{ weather.time }} IST</p>
+    {% else %}<p class="msg error">{{ weather.error }}</p>{% endif %}
+    <p class="api-note">Source: Open-Meteo API (cached for 10 minutes).</p>
+  </section>
+
+  <section class="card">
+    <h2>COVID-19 statistics &mdash; India</h2>
+    {% if covid.ok %}
+      <div class="stats">
+        <div class="stat"><span>{{ covid.cases|floatformat:"0g" }}</span>Total cases</div>
+        <div class="stat"><span>{{ covid.active|floatformat:"0g" }}</span>Active</div>
+        <div class="stat"><span>{{ covid.recovered|floatformat:"0g" }}</span>Recovered</div>
+        <div class="stat"><span>{{ covid.deaths|floatformat:"0g" }}</span>Deaths</div>
+      </div>
+      <p>Last updated by the API: {{ covid.updated|date:"d M Y, H:i" }}</p>
+    {% else %}<p class="msg error">{{ covid.error }}</p>{% endif %}
+    <p class="api-note">Source: disease.sh API (cached for 10 minutes).</p>
+  </section>
+</div>
+{% endblock %}

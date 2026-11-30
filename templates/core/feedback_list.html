@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block heading %}Patient Ratings &amp; Feedback{% endblock %}
+{% block content %}
+<p class="stat-line">{% if avg_rating %}Average rating: <span class="stars">{{ avg_rating }} / 5</span>{% endif %}
+  {% if user.role == 'patient' %} <a class="btn btn-navy" href="{% url 'feedback_create' %}">Write feedback</a>{% endif %}</p>
+<div class="grid3">
+{% for f in feedbacks %}
+  <article class="card"><p class="stars">{{ f.rating }} / 5</p><p>{{ f.message }}</p>
+    <p class="muted">&mdash; {{ f.patient.display_name }}, {{ f.created|date:"d M Y" }}</p></article>
+{% empty %}<p>No feedback yet.</p>{% endfor %}
+</div>
+{% endblock %}

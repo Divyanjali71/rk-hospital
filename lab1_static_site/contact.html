@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact - RK Hospital</title><link rel="stylesheet" href="style.css"></head><body>
+<header><img src="images/hospital.jpg" alt="RK Hospital" class="banner"><h1>RK Hospital</h1>
+<nav><a href="index.html" >Home</a><a href="services.html" >Services</a><a href="contact.html" class="active">Contact &amp; Appointment</a></nav></header>
+<main><section><h2>Book an Appointment</h2>
+<form id="appt-form" novalidate>
+<label for="name">Full name</label><input id="name" type="text" required>
+<label for="phone">Mobile (10 digits)</label><input id="phone" type="tel" required>
+<label for="dept">Department</label><select id="dept"><option value="">-- select --</option><option>Cardiology</option><option>Orthopaedics</option><option>General Medicine</option></select>
+<label for="date">Date</label><input id="date" type="date" required>
+<label for="msg">Message <span id="chars">(0/100)</span></label><textarea id="msg" maxlength="100" rows="3"></textarea>
+<button class="btn" type="submit">Submit</button></form><p id="form-status" class="result"></p>
+<ul id="appointments"></ul></section>
+<aside><h3>Find us</h3><address>HR Layout, Visakhapatnam<br>Email: <a href="mailto:veda@gmail.com">veda@gmail.com</a><br>Phone: 9845678901</address></aside></main>
+<footer><p>Main Project 2026 | HR Layout, Visakhapatnam | <a href="mailto:veda@gmail.com">veda@gmail.com</a> | 9845678901</p></footer><script src="script.js"></script></body></html>

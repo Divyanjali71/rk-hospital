@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up{% endblock %}
+{% block heading %}Sign Up{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <form method="post" novalidate id="signup-form">{% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-navy" type="submit">Create account</button>
+  </form>
+  <p class="muted">Admin accounts are created by the hospital via <code>createsuperuser</code>.</p>
+</section>
+{% endblock %}

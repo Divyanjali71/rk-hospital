@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block heading %}Patient Registration{% endblock %}
+{% block content %}
+<div class="two-col">
+  <section class="card">
+    <h2>Register &amp; book a doctor</h2>
+    <form method="post" id="patient-form" novalidate>{% csrf_token %}
+      {{ form.as_p }}
+      <div id="availability-box" class="notice">Select a doctor to see availability.</div>
+      <p class="notice" id="slotInfo">Choose a doctor and date to see the booked times.</p>
+      <button class="btn btn-navy" type="submit">Register</button>
+    </form>
+  </section>
+  <aside class="card">
+    <h2>Doctor availability</h2>
+    <table>
+      <thead><tr><th>Doctor</th><th>Speciality</th><th>Fee (Rs.)</th><th>Timings</th></tr></thead>
+      <tbody>
+      {% for d in doctors %}
+        <tr><td>Dr. {{ d.user.display_name }}</td><td>{{ d.specialization }}{% if d.department %} ({{ d.department }}){% endif %}</td><td>{{ d.consultation_fee }}</td>
+            <td class="{% if d.is_available %}ok{% else %}bad{% endif %}">{{ d.availability_text }}</td></tr>
+      {% empty %}<tr><td colspan="4">No doctors yet.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </aside>
+</div>
+<script>
+  window.DOCTOR_AVAIL = { {% for d in doctors %}"{{ d.pk }}": "Dr. {{ d.user.display_name|escapejs }} - {{ d.availability_text|escapejs }}",{% endfor %} };
+</script>
+{% endblock %}
