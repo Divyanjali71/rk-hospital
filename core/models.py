@@ -146,7 +146,7 @@ class Ambulance(models.Model):
     kind = models.CharField(max_length=30, default="Basic Life Support")
     driver_name = models.CharField(max_length=60)
     driver_phone = models.CharField(max_length=15)
-    status = models.CharField(max_length=10, default="Available",
+    status = models.CharField(max_length=15, default="Available",
                               choices=[("Available", "Available"), ("On Trip", "On Trip"), ("Maintenance", "Maintenance")])
 
     def __str__(self):

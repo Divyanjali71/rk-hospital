@@ -7,3 +7,6 @@ staticfiles/
 media/*
 !media/.gitkeep
 .env
+
+.vercel
+.env*
