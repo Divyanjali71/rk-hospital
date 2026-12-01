@@ -1,6 +1,6 @@
 # RK Hospital - Hospital Management System (Main Project 2026)
 
-One Django project that combines the two earlier projects (**Veda hospital** full-stack site and **Mahima HMS** DBMS project).
+
 Django + SQLite (`db.sqlite3`) + HTML/CSS/JavaScript, baby-pink and navy-blue theme with a left sidebar.
 All data is **synthetic**. Hospital: RK Hospital, HR Layout, Visakhapatnam - veda@gmail.com - 9845678901.
 
